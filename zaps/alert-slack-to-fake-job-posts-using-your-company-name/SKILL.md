@@ -17,9 +17,10 @@ The Zap's code lives at https://github.com/zapier/awesome-zaps/tree/main/zaps/al
 ## What it does
 
 1. **Trigger:** every day at 7:45 AM in the account's timezone, weekends included (`schedule`, `everyDay`).
-2. **AI by Zapier** reads the careers page with its web scrape tool and notes every real open role. Then it uses web search to find job posts from the last `LOOKBACK_DAYS` (14) days that name the company as the employer, on job boards, social posts and sites that copy listings. It opens each post it can. Many job boards block that, so for those it judges from the search result and says so.
-3. **Each post** gets a verdict. It's real when it matches a role on the careers page or sends applicants to the company's own site. It's suspicious when it asks people to apply through a chat app, asks for payment or bank details, uses a personal email address, offers pay far out of line for the role, or is a vague remote role with no link to the company's own site. A post for a role that isn't on the careers page is suspicious when it's dated inside the lookback. When it's older or undated, it's stale, since job sites keep copies of closed roles for weeks. Every copy of the same role gets the same verdict, unless one copy shows scam signs of its own. If the careers page won't load, the step fails rather than judging posts without it.
-4. **Slack** gets one alert when anything is suspicious, listing each post with its site and the reason, plus a link to the careers page. When nothing is, Slack hears nothing, and the run's output lists every post that was checked.
+2. **AI by Zapier** reads the careers page with its web scrape tool and lists every real open role. If the page won't load, the step fails and the run stops, since there'd be nothing to judge posts against.
+3. **AI by Zapier** uses web search to find job posts from the last `LOOKBACK_DAYS` (14) days that name the company as the employer, on job boards, social posts and sites that copy listings. It opens each post it can and notes where it sends applicants, any contact address, the pay and anything odd about it. Many job boards block that, so for those it works from the search result and says so.
+4. **AI by Zapier** judges every post at once against the open roles. A post is real when it matches a role on the careers page or sends applicants to the company's own site. It's suspicious when it asks people to apply through a chat app, asks for payment or bank details, uses a personal email address, offers pay far out of line for the role, or is a vague remote role with no link to the company's own site. A post for a role that isn't on the careers page is suspicious when it's dated inside the lookback. When it's older or undated, it's stale, since job sites keep copies of closed roles for weeks. Every copy of the same role gets the same verdict, unless one copy shows scam signs of its own.
+5. **Slack** gets one alert when anything is suspicious, listing each post with its site and the reason, plus a link to the careers page. When nothing is, Slack hears nothing, and the run's output lists every post that was checked.
 
 ## Ask the user
 
@@ -48,7 +49,7 @@ Run a draft test (`run_workflow_draft` in Zapier MCP) with `SLACK_CHANNEL` set t
 {}
 ```
 
-The search takes a couple of minutes. When every post it finds is real, the run finishes with `"flagged": 0` and posts nothing. Confirm that the output's `found` list has posts naming the company and that each verdict and reason holds up against the careers page. Then set `SLACK_CHANNEL` to the alerts channel. If a test does post an alert, the user deletes it, not the agent.
+The three AI steps take about three minutes together. AI by Zapier sometimes answers the search step with "The model failed to generate content"; the step retries on its own, so wait for the run to finish. When no post is suspicious, the run finishes with `"flagged": 0` and posts nothing. Confirm that the output's `found` list has posts naming the company and that each verdict and reason holds up against the careers page. Then set `SLACK_CHANNEL` to the alerts channel. If a test does post an alert, the user deletes it, not the agent.
 
 ## Notes
 
