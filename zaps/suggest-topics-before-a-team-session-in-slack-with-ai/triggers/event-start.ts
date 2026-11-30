@@ -9,6 +9,6 @@ export default {
     search_term: "REPLACE_EVENT_NAME",
     // Fire one day before each session starts.
     time_unit: "days",
-    time_length: "1",
+    time_length: 1,
   },
 };

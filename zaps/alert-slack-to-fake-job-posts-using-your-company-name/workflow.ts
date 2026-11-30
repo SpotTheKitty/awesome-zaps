@@ -61,6 +61,8 @@ const workflow = defineDurable(
         appKey: "ai",
         actionType: "write",
         actionKey: "get_completion",
+        // Searching and opening job posts often runs past the SDK's 3-minute default.
+        timeoutSeconds: 600,
         inputs: {
           model_id: AI_MODEL_ID,
           authentication_id: AI_AUTHENTICATION_ID,

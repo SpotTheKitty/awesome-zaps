@@ -43,7 +43,7 @@ Build with Zapier MCP. If the user wants the Zap kept in their project, copy thi
 
 ## Test it
 
-Create a test event on the user's primary calendar for tomorrow, 30 minutes long, titled "[install-test] Zoom link test", with one guest at an example.com address. Create it with `sendUpdates=none` so nobody gets an invite. Run a draft test (`run_workflow_draft` in Zapier MCP) with the event's ID and `dry_run` first:
+Create a test event on the user's primary calendar for tomorrow, 30 minutes long, titled "[install-test] Zoom link test", with one guest at an example.com address. Create it with `sendUpdates=none` so nobody gets an invite. Set `SEND_UPDATES` in `config.ts` to `"none"` for the test too, or the Zap's own edit emails the guest. Run a draft test (`run_workflow_draft` in Zapier MCP) with the event's ID and `dry_run` first:
 
 ```json
 {
@@ -52,7 +52,7 @@ Create a test event on the user's primary calendar for tomorrow, 30 minutes long
 }
 ```
 
-Confirm the output says `"mode": "add"` and shows the Zoom request. Then run it again without `dry_run`, and confirm the event's description has the Join Zoom block, its location is the Zoom link, and the output has a `zoom_url`. The user deletes the test event and its Zoom meeting, not the agent.
+Confirm the output says `"mode": "add"` and shows the Zoom request. Then run it again without `dry_run`, and confirm the event's description has the Join Zoom block, its location is the Zoom link, and the output has a `zoom_url`. Then set `SEND_UPDATES` back. The user deletes the test event and its Zoom meeting, not the agent.
 
 ## Notes
 
