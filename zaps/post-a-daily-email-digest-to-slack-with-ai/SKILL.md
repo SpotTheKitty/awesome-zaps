@@ -18,8 +18,10 @@ The Zap's code lives at https://github.com/zapier/awesome-zaps/tree/main/zaps/po
 
 1. **Trigger:** every day at 4:00 PM in the account's timezone, weekends included (`schedule`, `everyDay`).
 2. **Gmail** is searched with `INBOX_QUERY` (by default, the last day's inbox, up to 50 emails). The workflow reads each email's sender, subject and Gmail's short preview through Gmail's API, and builds a link that opens the email. When nothing came in, the Zap stops there.
-3. **AI by Zapier** writes the digest. It opens with how many emails came in and how many need the user. Under _Needs you_ it lists every email that asks something of them or that a person wrote to them directly, most urgent first, with a suggested reply they can copy when someone expects an answer. Under _Everything else_ it groups the rest by `CATEGORIES`, each with a count and up to three links.
-4. **Slack** posts the digest as the bot, in a channel or as a DM.
+3. **AI by Zapier** sorts the emails from their previews and returns the ones that need the user: every email that asks something of them or that a person wrote to them directly, most urgent first.
+4. **Gmail** opens the first `MAX_FULL_EMAILS` of those (10 by default) in full. The workflow keeps each one's text, cuts the quoted thread below a reply, and keeps up to `MAX_BODY_CHARS` (4,000) characters.
+5. **AI by Zapier** writes the digest. It opens with how many emails came in and how many need the user. Under _Needs you_ it lists the sorted emails in order, with a suggested reply they can copy when someone expects an answer, written from the full text where it has it. Under _Everything else_ it groups the rest by `CATEGORIES`, each with a count and up to three links.
+6. **Slack** posts the digest as the bot, in a channel or as a DM.
 
 ## Ask the user
 
@@ -48,11 +50,11 @@ Run a draft test (`run_workflow_draft` in Zapier MCP) with `SLACK_CHANNEL` set t
 {}
 ```
 
-Confirm that the DM opens with the count line, that each link under _Needs you_ opens the right email, and that each suggested reply answers what its email asked. Then set `SLACK_CHANNEL` to where the user wants the digest. The user deletes the test DM, not the agent.
+Confirm that the DM opens with the count line, that each link under _Needs you_ opens the right email, and that each suggested reply answers what its email asked, including anything below the preview. Then set `SLACK_CHANNEL` to where the user wants the digest. The user deletes the test DM, not the agent.
 
 ## Notes
 
-- The AI sees each email's sender, subject and preview. It can't open the full email, so a suggested reply answers only what the preview shows, and the user reads the email before sending one.
-- The digest copies email subjects and previews into Slack. Send it to a DM or a channel only the user can read.
+- The AI sorts every email from its sender, subject and preview, then gets the full text only of the ones that need the user, up to `MAX_FULL_EMAILS`. Past that, a suggested reply answers only what the preview shows. The user reads the email before sending any reply.
+- The full text of those emails goes to AI by Zapier, and the digest copies email subjects and previews into Slack. Send it to a DM or a channel only the user can read.
 - `INBOX_QUERY` takes any Gmail search. `in:inbox newer_than:1d -category:promotions` drops promotions, and `-from:` leaves out a sender.
 - To skip weekends, set `weekends` to `"no"` in `triggers/every-day.ts`.
