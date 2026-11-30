@@ -52,7 +52,7 @@ Run a draft test (`run_workflow_draft` in Zapier MCP) with `SLACK_CHANNEL` set t
 {}
 ```
 
-Confirm that the DM follows the template, that every win is something the user did this week, and that nothing from a DM or anything personal appears. A test early in the week only covers the days so far. Then set `SLACK_CHANNEL` to the team channel. The user deletes the test DM, not the agent.
+Confirm that the DM follows the template, that every win is something the user did this week, and that nothing from a DM or anything personal appears. A test early in the week only covers the days so far. The week starts Monday at midnight UTC, so a test on Sunday evening in the Americas covers the coming week. Then set `SLACK_CHANNEL` to the team channel. The user deletes the test DM, not the agent.
 
 ## Notes
 
