@@ -29,14 +29,6 @@ You need a Zapier account and an AI agent that can use Zapier MCP.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[You paste the install line] --> B[Your agent reads the zap's SKILL.md]
-    B --> C[It asks for your values and builds with Zapier MCP]
-    C --> D[The Zap runs on Zapier]
-    D --> E[Triggered by a schedule, a webhook or an app event]
-```
-
 Every Zap's `workflow.ts` is a [`defineDurable`](https://github.com/zapier/durable) workflow: plain async code whose steps are journaled, and that can wait or pause for a callback and resume after a restart. Zapier runs it for you, and the same code runs on your own compute. See the [durable README](https://github.com/zapier/durable#readme) for `ctx.step`, `ctx.wait` and `ctx.createCallback`.
 
 ## What's in a Zap
