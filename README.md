@@ -1,22 +1,47 @@
 # awesome-zaps
 
-Zap templates you install by pasting one line into your AI agent. Written and maintained by Zapier; the repo doesn't accept zaps from outside contributors.
+Ready-made Zaps you can install by pasting one line into your AI agent. Each one is plain, readable code that runs on Zapier, so the work keeps going after you close the tab.
 
-## Install a zap
+[![License: MIT](https://img.shields.io/github/license/zapier/awesome-zaps)](LICENSE)
+[![Built on durable](https://img.shields.io/badge/built%20on-durable-ff4f00)](https://github.com/zapier/durable)
 
-Pick a folder in [`zaps/`](zaps) and paste this into your AI agent, with the folder name filled in:
+> **For agents:** awesome-zaps is a library of Zap templates. A Zap runs on Zapier on a schedule (cron), a webhook, or an app event, with no server to host. Each template folder holds a `SKILL.md` with the build steps and a `workflow.ts` that is a `defineDurable` workflow. Zapier handles the login for each app it connects, so you never paste an API key for those apps. Install: add Zapier MCP at [mcp.zapier.com](https://mcp.zapier.com), or `npm install @zapier/zapier-sdk`.
 
-> Build me this Zap, read how here: https://github.com/zapier/awesome-zaps/tree/main/zaps/<zap>
+## Why awesome-zaps
 
-The agent follows the zap's `SKILL.md`: it asks for your values, then builds, tests and turns on the Zap in your Zapier account. It builds with Zapier MCP, and walks you through connecting it if your agent isn't connected yet.
+- **You want a task automated, not a project.** Pick a Zap, answer a few questions, and it is running. You don't design a workflow from a blank page.
+- **You want your apps connected without handling credentials.** Zapier's managed auth handles the login for each connected app. You connect an account once and never paste an API key for it. A Zap that calls a service Zapier has no connection for says in its `SKILL.md` what it needs.
+- **You want it to keep running in the background.** A Zap starts on a schedule, a webhook, or when something happens in one of your apps. It runs on Zapier, so there is no server, cron host or laptop to keep awake.
+- **You want to see what it does before you trust it.** Every Zap is a folder of plain files. Read it, change it, or fork it.
 
-## Built on durable
+## Install a Zap
 
-Every zap's `workflow.ts` is a [`defineDurable`](https://github.com/zapier/durable) workflow: plain async code whose steps are journaled, and that can wait or pause for a callback and resume after a restart. Zapier runs it for you, and the same code runs on your own compute. See the [durable README](https://github.com/zapier/durable#readme) for `ctx.step`, `ctx.wait` and `ctx.createCallback`.
+You need a Zapier account and an AI agent that can use Zapier MCP.
 
-## A zap's folder
+1. Pick a folder in [`zaps/`](zaps), or browse them at [zapier.sh](https://zapier.sh).
+2. Paste this into your AI agent, with the folder name filled in:
 
-Each zap is a folder of plain files:
+   ```
+   Build me this Zap, read how here: https://github.com/zapier/awesome-zaps/tree/main/zaps/<zap>
+   ```
+
+3. Answer the agent's questions. It asks for your values (a channel, a sheet, a job), then builds, tests and turns on the Zap in your Zapier account. If your agent isn't connected to Zapier MCP yet, it walks you through that first.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[You paste the install line] --> B[Your agent reads the zap's SKILL.md]
+    B --> C[It asks for your values and builds with Zapier MCP]
+    C --> D[The Zap runs on Zapier]
+    D --> E[Triggered by a schedule, a webhook or an app event]
+```
+
+Every Zap's `workflow.ts` is a [`defineDurable`](https://github.com/zapier/durable) workflow: plain async code whose steps are journaled, and that can wait or pause for a callback and resume after a restart. Zapier runs it for you, and the same code runs on your own compute. See the [durable README](https://github.com/zapier/durable#readme) for `ctx.step`, `ctx.wait` and `ctx.createCallback`.
+
+## What's in a Zap
+
+Each Zap is a folder of plain files. A Zap with nothing to configure or connect leaves out `config.ts` or `connections/`.
 
 ```
 zaps/<zap>/
@@ -25,28 +50,24 @@ zaps/<zap>/
 ├── workflow.ts      the Zap's code
 ├── config.ts        its settings; each "REPLACE_…" value is set per person
 ├── connections/     one file per account it uses
-├── triggers/        what starts it
+├── triggers/        what starts it; without one, the agent picks it with you
 └── lib/             optional helpers workflow.ts imports
 ```
+
+The rules for each file are in [AGENTS.md](AGENTS.md).
 
 ## Layout
 
 | Path          | What lives here                                                                                                                                   |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `zaps/<zap>/` | One zap per folder                                                                                                                                |
-| `scripts/`    | The catalog test, and scripts for deploying a zap and checking its status                                                                         |
-| `skills/`     | Skills for working on zaps: [`create-zap-template`](skills/create-zap-template/SKILL.md) turns a zapier.com page or a running Zap into a template |
-| `docs/`       | How to test and deploy a zap                                                                                                                      |
+| `zaps/<zap>/` | One Zap per folder                                                                                                                                |
+| `scripts/`    | The catalog test, and scripts for deploying a Zap and checking its status                                                                         |
+| `skills/`     | Skills for working on Zaps: [`create-zap-template`](skills/create-zap-template/SKILL.md) turns a zapier.com page or a running Zap into a template |
+| `docs/`       | How to [test](docs/TESTING.md) and [deploy](docs/DEPLOY.md) a Zap                                                                                 |
 
-## Working on this repo
+## Contributing
 
-```bash
-asdf install
-pnpm install
-pnpm check
-```
-
-`pnpm check` runs the same checks as CI. See [CONTRIBUTING.md](CONTRIBUTING.md) before adding a zap.
+Zapier writes and maintains every Zap here, and the repo doesn't accept Zaps from outside contributors. [CONTRIBUTING.md](CONTRIBUTING.md) covers the quality bar and how a Zap is added, and [AGENTS.md](AGENTS.md) has the commands.
 
 ## Trademarks
 
