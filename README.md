@@ -27,7 +27,7 @@ You need a Zapier account and an AI agent that can use Zapier MCP.
 
 3. Answer the agent's questions. It asks for your values (a channel, a sheet, a job), then builds, tests and turns on the Zap in your Zapier account. If your agent isn't connected to Zapier MCP yet, it walks you through that first.
 
-## How it works
+## Built on durable
 
 Every Zap's `workflow.ts` is a [`defineDurable`](https://github.com/zapier/durable) workflow: plain async code whose steps are journaled, and that can wait or pause for a callback and resume after a restart. Zapier runs it for you, and the same code runs on your own compute. See the [durable README](https://github.com/zapier/durable#readme) for `ctx.step`, `ctx.wait` and `ctx.createCallback`.
 
