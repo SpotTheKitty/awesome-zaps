@@ -24,6 +24,6 @@ Ask your agent to add any of these once the basic version works:
 
 - `SKILL.md`: what the agent asks, builds and tests
 - `workflow.ts`: the Zap's code
-- `config.ts`: its settings, including the company, the careers page, the lookback and the search prompt
+- `config.ts`: its settings, including the company, the careers page, the lookback and the prompts for its three AI steps
 - `connections/`: the accounts it uses (`slack`, `ai`)
 - `triggers/`: what starts it
