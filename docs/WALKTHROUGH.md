@@ -1,0 +1,136 @@
+# Stand up and tear down a Zap with the SDK CLI
+
+This walks through one Zap from folder to running workflow and back to nothing, using only the [Zapier SDK CLI](https://docs.zapier.com/sdk/cli-reference.md). The example is [`post-matching-gmail-emails-to-slack`](../zaps/post-matching-gmail-emails-to-slack): a Gmail search starts it, and it posts each match to Slack. It uses two apps, so it covers connections, a trigger and an action.
+
+Nothing here is specific to this repo's tooling. Each step is one CLI command, which is what a script would run for you later.
+
+## Before you start
+
+- A Zapier account, signed in: `npx zapier-sdk login`.
+- A Gmail connection and a Slack connection in that account.
+- The durable commands are beta. Opt in once per shell: `export ZAPIER_STABILITY=experimental`.
+- `jq`, to build the JSON arguments.
+
+Every command prints a JSON envelope with `--json`. The IDs you need are in `data`.
+
+## 1. Fill in the Zap's values
+
+Copy the folder somewhere you can edit it, then set each `REPLACE_…` value. [`SKILL.md`](../zaps/post-matching-gmail-emails-to-slack/SKILL.md) lists them. This Zap has two:
+
+- `SLACK_CHANNEL` in `config.ts`: a channel ID, starting with `C`. List the channels your connection can see:
+
+  ```bash
+  npx zapier-sdk list-action-input-field-choices slack write channel_message channel --connection <slack connection id>
+  ```
+
+- `query` in `triggers/search.ts`: the Gmail search that picks the emails. Use `in:inbox`.
+
+This Zap posts to channels only. A DM needs the Slack `direct_message` action instead, as the Granola Zaps use.
+
+## 2. Find your connections
+
+```bash
+npx zapier-sdk list-connections
+```
+
+Note the `id` of the Gmail and the Slack connection. If you have more than one for an app, pick the account the Zap should use; nothing chooses for you.
+
+## 3. Resolve the trigger
+
+The trigger file names the app by slug. The workflow needs the app's key and version:
+
+```bash
+npx zapier-sdk list-triggers gmail
+```
+
+Find the entry whose `key` is the trigger's `event` (`search`) and join `app_key` and `app_version` as `<app_key>@<app_version>`. That is the trigger's `selected_api`.
+
+## 4. Validate
+
+Validation reads your account but changes nothing. Source files are keyed by absolute path here:
+
+```bash
+SRC=$(jq -n --rawfile w workflow.ts --rawfile c config.ts '{"/workflow.ts":$w,"/config.ts":$c}')
+
+npx zapier-sdk validate-workflow "$SRC" \
+  --zapier-durable-version <version in package.json> \
+  --dependencies '{"@zapier/zapier-sdk":"<version>","zod":"<version>"}' \
+  --connections '{"gmail":{"connectionId":"<id>"},"slack":{"connectionId":"<id>"}}' \
+  --trigger-configurations '{"workflow-trigger-0":{"selectedApi":"<selected_api>","action":"search","connection":"gmail","params":{"query":"<search>"}}}'
+```
+
+An empty `issues` list means the source, versions, bindings and trigger all check out. Use the versions pinned in the root `package.json`, exactly.
+
+## 5. Create the workflow
+
+```bash
+npx zapier-sdk create-workflow post-matching-gmail-emails-to-slack --private
+```
+
+The name matches the folder and the `defineDurable` name, and it can't change once deployed. The workflow starts disabled with no code. Keep the `id` it returns.
+
+## 6. Load a draft
+
+A draft holds the code without making it live:
+
+```bash
+npx zapier-sdk create-workflow-draft <workflow id>
+```
+
+Then load the source. Here the keys are plain filenames:
+
+```bash
+SRC=$(jq -n --rawfile w workflow.ts --rawfile c config.ts '{"workflow.ts":$w,"config.ts":$c}')
+
+npx zapier-sdk update-workflow-draft <workflow id> <draft id> "$SRC" \
+  --zapier-durable-version <version> \
+  --dependencies '{"@zapier/zapier-sdk":"<version>","zod":"<version>"}' \
+  --connections '{"gmail":{"connectionId":"<id>"},"slack":{"connectionId":"<id>"}}' \
+  --trigger '{"selected_api":"<selected_api>","action":"search","authentication_id":"<gmail connection id>","params":{"query":"<search>"}}'
+```
+
+The response carries `draft_revision`. You need it for the next step.
+
+## 7. Test it
+
+A draft run executes the code once without publishing, and it is free. Pass the sample from the Zap's `SKILL.md` as the input:
+
+```bash
+npx zapier-sdk run-workflow-draft <workflow id> <draft id> <draft_revision> --input '<sample json>'
+```
+
+This runs the real Slack action, so point the Zap at a channel you can spend a message on. Read the result from the run list:
+
+```bash
+npx zapier-sdk list-workflow-runs <workflow id>
+```
+
+`finished` means it worked, and the message is in Slack. `get-workflow-run` can show `started` for a run that has already failed, so trust the list.
+
+## 8. Publish
+
+```bash
+npx zapier-sdk publish-workflow-draft <workflow id> <draft id> --disabled
+npx zapier-sdk get-workflow <workflow id>
+```
+
+`--disabled` publishes the version without turning the trigger on. The trigger shows as `unclaimed` while the workflow is disabled. Pass `--enabled` instead to go live.
+
+## 9. Tear it down
+
+```bash
+npx zapier-sdk delete-workflow <workflow id>
+npx zapier-sdk list-workflows
+```
+
+The workflow no longer appears in the list. To keep it but stop it running, use `disable-workflow <workflow id>`.
+
+## When something fails
+
+| What you see                                     | Why                                                                                                   |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `Could not find specified channel`               | `channel_message` needs a channel ID. A person's member ID needs `direct_message`.                    |
+| `Invalid key in record` from `validate-workflow` | Its source keys must be absolute paths such as `/workflow.ts`. The draft and publish commands do not. |
+| Run stays `started`                              | `get-workflow-run` lags. Check `list-workflow-runs`.                                                  |
+| `publish-workflow-version` rejected with a 409   | The workflow has an open draft. Publish or discard it first, or pass `--ignore-open-drafts`.          |
+| A dependency is rejected                         | Zapier's sandbox refuses a package published less than 24 hours ago. Pin an older exact version.      |
