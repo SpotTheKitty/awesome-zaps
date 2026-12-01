@@ -16,16 +16,28 @@ Ready-made Zaps you can install by pasting one line into your AI agent. Each one
 
 ## Install a Zap
 
-You need a Zapier account and an AI agent that can use Zapier MCP.
+Pick a folder in [`zaps/`](zaps), or browse them at [zapier.sh](https://zapier.sh). You need a Zapier account. Then use it with an agent or with code.
 
-1. Pick a folder in [`zaps/`](zaps), or browse them at [zapier.sh](https://zapier.sh).
-2. Paste this into your AI agent, with the folder name filled in:
+### With an agent
+
+[Zapier MCP](https://mcp.zapier.com) lets your AI tool build and run Zaps for you.
+
+1. Add Zapier MCP to your AI tool. [zapier.com/apps/ai-tools](https://zapier.com/apps/ai-tools) has the steps for Claude, ChatGPT, Cursor and more.
+2. Paste this into your agent, with the folder name filled in:
 
    ```
    Build me this Zap, read how here: https://github.com/zapier/awesome-zaps/tree/main/zaps/<zap>
    ```
 
 3. Answer the agent's questions. It asks for your values (a channel, a sheet, a job), then builds, tests and turns on the Zap in your Zapier account. If your agent isn't connected to Zapier MCP yet, it walks you through that first.
+
+### With code
+
+Every Zap is a [`defineDurable`](https://github.com/zapier/durable) workflow written against the [Zapier SDK](https://docs.zapier.com/sdk/reference.md), so you can read, change and build on one like any TypeScript project.
+
+1. Clone this repo and open the Zap's folder. `workflow.ts` is the code, and `config.ts` holds the values to set.
+2. Follow the [walkthrough](docs/WALKTHROUGH.md) to stand one up in your Zapier account with the SDK CLI, then tear it down again.
+3. To write your own, install the SDK with `npm install @zapier/zapier-sdk`.
 
 ## Built on durable
 
@@ -55,7 +67,7 @@ The rules for each file are in [AGENTS.md](AGENTS.md).
 | `zaps/<zap>/` | One Zap per folder                                                                                                                                |
 | `scripts/`    | The catalog test, and scripts for deploying a Zap and checking its status                                                                         |
 | `skills/`     | Skills for working on Zaps: [`create-zap-template`](skills/create-zap-template/SKILL.md) turns a zapier.com page or a running Zap into a template |
-| `docs/`       | How to [test](docs/TESTING.md) and [deploy](docs/DEPLOY.md) a Zap                                                                                 |
+| `docs/`       | How to [test](docs/TESTING.md) and [deploy](docs/DEPLOY.md) a Zap, and a [walkthrough](docs/WALKTHROUGH.md) with the SDK CLI                      |
 
 ## Contributing
 

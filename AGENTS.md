@@ -52,7 +52,7 @@ Everything else is in the root `package.json`. The repo root is a zap-pack proje
 
 - **Never bypass the pre-commit hook** with `--no-verify`. Skipping it only moves the failure to CI.
 - **Never commit a token, a trigger URL, or `.env`.** Code refers to connections by alias, named in the zap's `SKILL.md`.
-- **Never describe how test runs work outside [docs/TESTING.md](docs/TESTING.md), or how deploys work outside [docs/DEPLOY.md](docs/DEPLOY.md).** Each owns its topic; a second description will drift from it.
+- **Never describe how test runs work outside [docs/TESTING.md](docs/TESTING.md), or how deploys work outside [docs/DEPLOY.md](docs/DEPLOY.md), apart from the SDK CLI sequence in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).** Each owns its topic; a second description will drift from it.
 - **Never start a test run or deploy a workflow without asking the user first.** Tell them which account it will touch. A run executes real side effects.
 
 ### Workflows
@@ -103,7 +103,7 @@ There are no baselines and no suppression files, so nothing is grandfathered in.
   - `README.md` is for people browsing GitHub: what the zap does in one line, its apps, an Install section with the one-line prompt for an agent, then each file and what it holds.
 - **One document owns a topic.** Before adding a file, find the one that already covers it and extend it. A second document on the same subject is a second thing to maintain, and the pair will drift.
 - **Never restate another document.** Link to it. If you find yourself summarizing a file "for convenience," delete the summary and link instead.
-- **Never copy a command into prose.** `pnpm` commands live in `package.json`, and a copy will drift. The exceptions are the [Commands](#commands) table above and the commands in [docs/TESTING.md](docs/TESTING.md) and [docs/DEPLOY.md](docs/DEPLOY.md), which own those topics.
+- **Never copy a command into prose.** `pnpm` commands live in `package.json`, and a copy will drift. The exceptions are the [Commands](#commands) table above and the commands in [docs/TESTING.md](docs/TESTING.md), [docs/DEPLOY.md](docs/DEPLOY.md) and [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), which own those topics.
 - **Keep docs true to the final diff.** Before every push, re-read each README, doc comment, and status line that describes the code you touched, including text you wrote earlier in the same PR, and check it against the final diff. Describe only what the code does now. Apply the same check to the PR description.
 
 ### Testing
@@ -152,9 +152,10 @@ Common causes:
 
 ## Where everything else lives
 
-| Document                           | What it covers                                     |
-| ---------------------------------- | -------------------------------------------------- |
-| [README.md](README.md)             | What the repo is, layout, and getting started      |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | The quality bar, who contributes, and adding a zap |
-| [docs/TESTING.md](docs/TESTING.md) | Testing a zap against Zapier                       |
-| [docs/DEPLOY.md](docs/DEPLOY.md)   | Deploy expectations                                |
+| Document                                   | What it covers                                      |
+| ------------------------------------------ | --------------------------------------------------- |
+| [README.md](README.md)                     | What the repo is, layout, and getting started       |
+| [CONTRIBUTING.md](CONTRIBUTING.md)         | The quality bar, who contributes, and adding a zap  |
+| [docs/TESTING.md](docs/TESTING.md)         | Testing a zap against Zapier                        |
+| [docs/DEPLOY.md](docs/DEPLOY.md)           | Deploy expectations                                 |
+| [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) | Standing up and tearing down a zap with the SDK CLI |
