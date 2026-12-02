@@ -20,7 +20,7 @@ The Zap's code lives at https://github.com/zapier/awesome-zaps/tree/main/zaps/ad
 2. **Google Calendar** gives the event fresh, since the trigger's copy can be out of date. For one instance of a recurring event, the workflow reads its series.
 3. **Workflow** decides whether the event needs Zoom. It leaves alone any event that is cancelled, all-day, already over, or not a regular event (focus time, out of office). It also skips events with no other guests, a title containing one of `SKIP_WORDS` (hold, focus, lunch, OOO), Zoom already on them, or another tool's link (Teams, Webex and others). A Meet call someone else set up stays as it is. So does a meeting someone else organizes when guests can't edit it, because Google keeps a guest's edit on the guest's own copy.
 4. **Zoom** creates a meeting with the event's title, start time, length and timezone. A recurring series gets one recurring Zoom meeting with no fixed time, the kind Zoom's own calendar add-on makes.
-5. **Google Calendar** gets the link. A "Join Zoom Meeting" block with the link, meeting ID and passcode goes at the end of the description, and the link becomes the location if there isn't one. On a meeting the user organizes, the Meet call is removed when `REPLACE_MEET` is on. The event is tagged so the Zap's own edit doesn't start it again.
+5. **Google Calendar** gets the link. A "Join Zoom Meeting" block with the link, meeting ID and passcode goes at the end of the description, and the link becomes the location if there isn't one. On a meeting the user organizes, the Meet call is removed when `SWAP_MEET_FOR_ZOOM` is on. The event is tagged so the Zap's own edit doesn't start it again.
 
 ## Ask the user
 
@@ -30,7 +30,7 @@ Each `REPLACE_…` value is set per person.
 | --------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `REPLACE_CALENDAR_ID` | `calendarid` in `triggers/event-updated.ts` | The ID of their primary calendar, which is their email address. Look it up with their Google Calendar connection |
 
-The Zap works on the primary calendar, so the trigger watches that one too. Also ask whether they want Meet swapped for Zoom on their own meetings (`REPLACE_MEET`), and which words in a title mean an event needs no video link (`SKIP_WORDS`).
+The Zap works on the primary calendar, so the trigger watches that one too. Also ask whether they want Meet swapped for Zoom on their own meetings (`SWAP_MEET_FOR_ZOOM`), and which words in a title mean an event needs no video link (`SKIP_WORDS`).
 
 ## Build it
 

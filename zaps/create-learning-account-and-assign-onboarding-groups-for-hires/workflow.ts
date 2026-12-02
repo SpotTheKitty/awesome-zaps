@@ -13,7 +13,7 @@ const GROUPS_BY_DIVISION: Record<
   string,
   { local: string[]; international: string[] }
 > = {
-  REPLACE_DIVISION_NAME: {
+  ["REPLACE_DIVISION_NAME"]: {
     // Ask the user which BambooHR division gets onboarding groups, spelled exactly as BambooHR spells it. Repeat this entry for each division.
     local: ["REPLACE_LOCAL_GROUP_ID"], // Ask the user which Go1 group local hires in this division join, then look up its ID with their Go1 connection.
     international: ["REPLACE_INTERNATIONAL_GROUP_ID"], // Ask the user which Go1 group international hires in this division join, then look up its ID with their Go1 connection.
