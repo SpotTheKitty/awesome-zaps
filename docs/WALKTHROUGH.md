@@ -8,32 +8,40 @@ Nothing here is specific to this repo's tooling. Each step is one CLI command, w
 
 - A Zapier account, signed in: `npx zapier-sdk login`.
 - A Gmail connection and a Slack connection in that account.
-- The durable commands are beta. Opt in once per shell: `export ZAPIER_STABILITY=experimental`.
+- The durable commands are beta. Opt in once per shell: `export ZAPIER_STABILITY=beta`. Without it the CLI answers `unknown command` for `validate-workflow` and the other workflow commands.
 - `jq`, to build the JSON arguments.
 
 Every command prints a JSON envelope with `--json`. The IDs you need are in `data`.
 
-## 1. Fill in the Zap's values
-
-Copy the folder somewhere you can edit it, then set each `REPLACE_…` value. [`SKILL.md`](../zaps/post-matching-gmail-emails-to-slack/SKILL.md) lists them. This Zap has two:
-
-- `SLACK_CHANNEL` in `config.ts`: a channel ID, starting with `C`. List the channels your connection can see:
-
-  ```bash
-  npx zapier-sdk list-action-input-field-choices slack write channel_message channel --connection <slack connection id>
-  ```
-
-- `query` in `triggers/search.ts`: the Gmail search that picks the emails. Use `in:inbox`.
-
-This Zap posts to channels only. A DM needs the Slack `direct_message` action instead, as the Granola Zaps use.
-
-## 2. Find your connections
+## 1. Find your connections
 
 ```bash
 npx zapier-sdk list-connections
 ```
 
 Note the `id` of the Gmail and the Slack connection. If you have more than one for an app, pick the account the Zap should use; nothing chooses for you.
+
+## 2. Fill in the Zap's values
+
+Copy the folder somewhere you can edit it, then set each `REPLACE_…` value. [`SKILL.md`](../zaps/post-matching-gmail-emails-to-slack/SKILL.md) lists them. This Zap has two:
+
+- `SLACK_CHANNEL` in `config.ts`: a channel ID, starting with `C`. Look it up as described below, with the `channel_message` action.
+
+- `query` in `triggers/search.ts`: the Gmail search that picks the emails. Use `in:inbox`.
+
+This Zap posts to channels only. A DM needs the Slack `direct_message` action instead, as the Granola Zaps use. Its `channel` field takes a member ID, starting with `U`, which you look up the same way.
+
+### Find the ID a field needs
+
+A field that takes an ID gets it from your connection's choices. Never guess it from a name:
+
+```bash
+npx zapier-sdk list-action-input-field-choices <app> write <action> <field> --connection <connection id> --max-items 5000
+```
+
+- Each choice has a `key`, which is the ID to use, and a `label`. For Slack members the label is the username, not the email.
+- The command returns 100 choices by default, so the one you want can be on a later page. Pass `--max-items` before you filter. A Slack workspace with a few thousand members needs it.
+- There is no search option. Filter the output, for example with `jq`. If more than one choice matches, ask the user which one.
 
 ## 3. Resolve the trigger
 
@@ -60,6 +68,8 @@ npx zapier-sdk validate-workflow "$SRC" \
 ```
 
 An empty `issues` list means the source, versions, bindings and trigger all check out. Use the versions pinned in the root `package.json`, exactly.
+
+Read the raw output before you filter it. The CLI prints a beta banner ahead of the JSON, and a filter that drops the non-JSON lines also drops an error message.
 
 ## 5. Create the workflow
 
@@ -137,4 +147,4 @@ The workflow no longer appears in the list. To keep it but stop it running, use 
 | `Invalid key in record` from `validate-workflow` | Its source keys must be absolute paths such as `/workflow.ts`. The draft and publish commands do not. |
 | Run stays `started`                              | `get-workflow-run` lags. Check `list-workflow-runs`.                                                  |
 | `publish-workflow-version` rejected with a 409   | The workflow has an open draft. Publish or discard it first, or pass `--ignore-open-drafts`.          |
-| A dependency is rejected                         | Zapier's sandbox refuses a package published less than 24 hours ago. Pin an older exact version.      |
+| The ID you need isn't in the choices             | The command returns 100 choices by default. Pass `--max-items`, then filter.                          |
