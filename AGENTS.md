@@ -35,7 +35,7 @@ Everything else is in the root `package.json`.
 
 ### Zapier SDK docs
 
-**Read the SDK reference, not the version you remember.** The SDK is new and your training data does not describe it accurately. Use [the SDK reference](https://docs.zapier.com/sdk/reference.md), and install the skill with `npx skills add zapier/sdk`. Never guess a method name, app key, or action key: look it up.
+**Read the SDK reference, not the version you remember.** The SDK is new and your training data does not describe it accurately. Use [the SDK reference](https://docs.zapier.com/sdk/reference.md). Never guess a method name, app key, or action key: look it up.
 
 ### Scope
 
@@ -54,7 +54,7 @@ Everything else is in the root `package.json`.
 
 ### Workflows
 
-- **A zap is its folder of plain files, with no tool-specific imports.** An agent builds it with Zapier MCP by following its `SKILL.md`, so every file must read correctly as committed. Types, lint and fallow skip zap folders, and `scripts/catalog.test.ts` checks them instead.
+- **A zap is its folder of plain files, with no tool-specific imports.** A user's agent builds it with Zapier MCP by following its `SKILL.md`, so every file must read correctly as committed. To test a zap yourself while working here, use the SDK CLI in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md). Types, lint and fallow skip zap folders, and `scripts/catalog.test.ts` checks them instead.
   - `workflow.ts` imports nothing but `@zapier/zapier-durable`, `@zapier/zapier-sdk`, `zod`, `./config.ts` and helpers in `./lib/`, and names each account by its alias as a string (`connection: "slack"`).
   - `lib/` is optional: pure helpers `workflow.ts` imports as `./lib/<name>.ts`, with no SDK calls and no side effects. They're published with `workflow.ts`, so the zap's `SKILL.md` lists them in its build steps.
   - Each alias is a file in `connections/` whose default export is `{ app, description }`. The description says what the account must be able to do.
@@ -67,7 +67,7 @@ Everything else is in the root `package.json`.
   - A value each person sets is `"REPLACE_<NAME>"`, listed first, with a same-line comment that starts with how to get it, then what it is: `// Ask the user which channel gets the posts, then look up its ID with their Slack connection.` Defaults come after, with the reason on the line above.
   - A value worked out from another one is also a `REPLACE_` value, with "Look up from `<NAME>`", so the two can't disagree.
   - A per-person trigger setting is a `"REPLACE_…"` value in the trigger file, with the same kind of comment. A value used in both the trigger and `config.ts` takes the same `REPLACE_` name in both files, so one answer fills both.
-- **Pin exact dependency versions.** Zapier's sandbox rejects a dependency published less than 24 hours ago.
+- **Pin exact dependency versions.**
 
 ### New code
 
@@ -145,7 +145,7 @@ Common causes:
 
 - **Wrong `node` or `pnpm`:** compare `node -v` and `pnpm -v` with `.tool-versions`. If asdf's shims are not first on your `PATH`, other installs win.
 - **Fallow below 100:** `pnpm exec fallow health` lists the findings. `pnpm exec fallow dead-code` and `pnpm exec fallow dupes` list the others.
-- **ESLint says a file "was not found by the project service":** the file sits outside every package's `tsconfig.json`. Move it into a package that includes it, or ignore the directory if tooling generates it.
+- **ESLint says a file "was not found by the project service":** the file sits outside the root `tsconfig.json`, which includes only `scripts`. Move it under `scripts/`, or ignore the directory if tooling generates it.
 
 ## Where everything else lives
 
