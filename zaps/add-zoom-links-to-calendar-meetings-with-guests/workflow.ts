@@ -2,7 +2,7 @@ import { defineDurable } from "@zapier/zapier-durable";
 import { createZapierSdk } from "@zapier/zapier-sdk";
 import { z } from "zod";
 
-import { REPLACE_MEET, SEND_UPDATES, SKIP_WORDS } from "./config.ts";
+import { SWAP_MEET_FOR_ZOOM, SEND_UPDATES, SKIP_WORDS } from "./config.ts";
 
 const sdk = createZapierSdk();
 
@@ -72,7 +72,7 @@ function plan(e: Rec, nowMs: number): { skip: string } | { mode: Mode } {
     return { skip: "already has Zoom" };
   }
   if (e.hangoutLink) {
-    return e.organizer?.self && REPLACE_MEET
+    return e.organizer?.self && SWAP_MEET_FOR_ZOOM
       ? { mode: "replace_meet" }
       : { skip: "has a Google Meet call" };
   }

@@ -9,7 +9,7 @@ const sdk = createZapierSdk();
 // Rotation names as they appear in event titles, mapped to the on-call contact's email.
 // Ask the user for each pair, then add one line per rotation; matching ignores case.
 const ROSTER: Record<string, string> = {
-  REPLACE_ROTATION_NAME: "REPLACE_CONTACT_EMAIL",
+  ["REPLACE_ROTATION_NAME"]: "REPLACE_CONTACT_EMAIL",
 };
 
 const InputSchema = z
