@@ -1,11 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "entry": [
-    // run by `pnpm zap:deploy` and `pnpm zap:status`, so nothing imports it
-    "scripts/zap.ts",
-  ],
   // A zap is a self-contained folder that deploys as is (workflow.ts, config.ts, connections/, triggers/, lib/), so zaps
-  // repeat small helpers by design and import zap-pack and @/ paths the zap CLI resolves.
+  // repeat small helpers by design and import @/ paths the zap CLI resolves.
   // scripts/catalog.test.ts checks them instead.
   "ignorePatterns": [
     "zaps/*/workflow.ts",
@@ -14,13 +10,8 @@
     "zaps/*/triggers/*.ts",
     "zaps/*/lib/*.ts",
   ],
-  // Used only by the zaps, which the ignore patterns above leave out: zap-pack is the CLI that deploys them, and the
-  // Zapier packages are what each zap's workflow.ts imports and zap-pack publishes with it.
-  "ignoreDependencies": [
-    "zap-pack",
-    "@zapier/zapier-durable",
-    "@zapier/zapier-sdk",
-  ],
+  // Used only by the zaps, which the ignore patterns above leave out: these are what each zap's workflow.ts imports.
+  "ignoreDependencies": ["@zapier/zapier-durable", "@zapier/zapier-sdk", "zod"],
   "production": {
     // removing test files from code quality checks
     "health": true,
