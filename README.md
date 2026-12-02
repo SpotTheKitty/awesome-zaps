@@ -65,9 +65,9 @@ The rules for each file are in [AGENTS.md](AGENTS.md).
 | Path          | What lives here                                                                                                                                   |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `zaps/<zap>/` | One Zap per folder                                                                                                                                |
-| `scripts/`    | The catalog test, and scripts for deploying a Zap and checking its status                                                                         |
+| `scripts/`    | The catalog test that checks every Zap folder                                                                                                     |
 | `skills/`     | Skills for working on Zaps: [`create-zap-template`](skills/create-zap-template/SKILL.md) turns a zapier.com page or a running Zap into a template |
-| `docs/`       | How to [test](docs/TESTING.md) and [deploy](docs/DEPLOY.md) a Zap, and a [walkthrough](docs/WALKTHROUGH.md) with the SDK CLI                      |
+| `docs/`       | A [walkthrough](docs/WALKTHROUGH.md) for deploying and testing a Zap with the SDK CLI                                                             |
 
 ## Contributing
 

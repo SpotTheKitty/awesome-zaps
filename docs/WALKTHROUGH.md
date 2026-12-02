@@ -99,7 +99,7 @@ A draft run executes the code once without publishing, and it is free. Pass the 
 npx zapier-sdk run-workflow-draft <workflow id> <draft id> <draft_revision> --input '<sample json>'
 ```
 
-This runs the real Slack action, so point the Zap at a channel you can spend a message on. Read the result from the run list:
+This runs the real Slack action, so point the Zap at a channel you can spend a message on, never production data, and name anything it creates "[install-test] …". Read the result from the run list:
 
 ```bash
 npx zapier-sdk list-workflow-runs <workflow id>
@@ -115,6 +115,10 @@ npx zapier-sdk get-workflow <workflow id>
 ```
 
 `--disabled` publishes the version without turning the trigger on. The trigger shows as `unclaimed` while the workflow is disabled. Pass `--enabled` instead to go live.
+
+Go live only from a clean, reviewed `main`, so the deployed source matches a commit. Publishing can succeed even when the trigger fails to attach, so after `--enabled`, run `get-workflow` and check that the workflow is enabled and the trigger is active with no error.
+
+To roll back, check out the earlier commit and publish it again. Old versions stay in the workflow's history.
 
 ## 9. Tear it down
 

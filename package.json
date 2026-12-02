@@ -3,14 +3,9 @@
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "type": "module",
-  "zap": {
-    "project": "awesome-zaps"
-  },
   "scripts": {
     "types": "tsc",
     "test": "vitest run --dir scripts",
-    "zap:deploy": "node scripts/zap.ts deploy",
-    "zap:status": "node scripts/zap.ts status",
     "lint": "eslint --max-warnings 0 .",
     "lint:fix": "eslint --fix .",
     "fmt": "prettier --write .",
@@ -34,7 +29,6 @@
     "prettier": "3.9.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.71.0",
-    "vitest": "4.1.11",
-    "zap-pack": "0.0.6"
+    "vitest": "4.1.11"
   }
 }
