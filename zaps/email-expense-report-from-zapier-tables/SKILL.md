@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Accounts payable"
   source: "https://zapier.com/templates/details/expenses-tracker"
+  keywords: "accounting, reimbursement, approval"
 ---
 
 # Expenses Tracker Template

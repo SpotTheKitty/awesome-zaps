@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Accounts receivable"
   source: "https://zapier.com/automations/finance/accounts-receivable/credit-management/create-debt-records-and-attach-credit-pull-pd-fs"
+  keywords: "lending, underwriting, bureau"
 ---
 
 # Create debt records and attach credit pull PDFs

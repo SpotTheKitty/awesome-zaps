@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Banking operations"
   source: "https://zapier.com/automations/finance/banking-operations/transaction-monitoring/email-credit-transaction-alerts-to-billing-lead-immediately"
+  keywords: "accounting, bookkeeping, deposit, reconciliation"
 ---
 
 # Email credit transaction alerts to billing lead

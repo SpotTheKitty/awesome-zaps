@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Financial reporting"
   source: "https://zapier.com/templates/details/8dde897ab70987cac6c217f638572752671df69494a696408e2ad088dc68a4bb"
+  keywords: "accounting, bookkeeping, revenue, ledger"
 ---
 
 # Log new Stripe payments in Google Sheets for tracking

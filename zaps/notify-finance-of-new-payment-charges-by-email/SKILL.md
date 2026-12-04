@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Payment operations"
   source: "https://zapier.com/automations/finance/payment-operations/payment-reconciliation/notify-finance-of-new-payment-charges-by-email"
+  keywords: "accounting, billing, transactions"
 ---
 
 # Notify finance of new payment charges by email

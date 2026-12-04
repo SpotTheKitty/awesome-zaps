@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Loan management"
   source: "https://zapier.com/automations/finance/loan-management/loan-application-processing/create-loan-application-records-from-social-lead-forms"
+  keywords: "lending, mortgage, underwriting, borrower"
 ---
 
 # Create loan application records from social lead forms

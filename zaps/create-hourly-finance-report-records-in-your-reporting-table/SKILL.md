@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Financial reporting"
   source: "https://zapier.com/automations/finance/financial-reporting/management-reporting/create-hourly-finance-report-records-in-your-reporting-table"
+  keywords: "accounting, dashboard, revenue, metrics"
 ---
 
 # Create hourly finance report records in your reporting table

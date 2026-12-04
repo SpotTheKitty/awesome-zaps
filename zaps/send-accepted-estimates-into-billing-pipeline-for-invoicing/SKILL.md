@@ -9,6 +9,7 @@ metadata:
   category: "Sales"
   job: "Proposal management"
   source: "https://zapier.com/automations/sales/proposal-management/quote-management/send-accepted-estimates-into-billing-pipeline-for-invoicing"
+  keywords: "accounting, bookkeeping, quote"
 ---
 
 # Send accepted estimates into billing pipeline for invoicing

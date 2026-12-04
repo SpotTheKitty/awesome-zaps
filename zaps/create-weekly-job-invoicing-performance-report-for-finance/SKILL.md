@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Financial reporting"
   source: "https://zapier.com/automations/finance/financial-reporting/management-reporting/create-weekly-job-invoicing-performance-report-for-finance"
+  keywords: "accounting, kpi, metrics, billing"
 ---
 
 # Create weekly job invoicing performance report for finance
