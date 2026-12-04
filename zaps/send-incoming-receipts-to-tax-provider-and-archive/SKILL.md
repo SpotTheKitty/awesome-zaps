@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Tax management"
   source: "https://zapier.com/automations/finance/tax-management/tax-document-collection/send-incoming-receipts-to-tax-provider-and-archive"
+  keywords: "accounting, bookkeeping, accountant, cpa"
 ---
 
 # Send incoming receipts to tax provider and archive

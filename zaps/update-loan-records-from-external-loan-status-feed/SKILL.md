@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Loan management"
   source: "https://zapier.com/automations/finance/loan-management/loan-servicing/update-loan-records-from-external-loan-status-feed"
+  keywords: "lending, mortgage, borrower"
 ---
 
 # Update loan records from external loan status feed

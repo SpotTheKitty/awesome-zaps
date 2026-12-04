@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Financial reporting"
   source: "https://zapier.com/templates/details/d82dcc07364e032d6c92ab49a476035a6a9f8d44931c3aac5ecae942ccf47f21"
+  keywords: "accounting, bookkeeping, ocr, scan"
 ---
 
 # Extract expense details from receipts in Google Drive, analyze with ChatGPT, and add to Google Sheets

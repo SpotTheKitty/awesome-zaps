@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Accounts payable"
   source: "https://zapier.com/automations/finance/accounts-payable/invoice-processing-management/create-invoices-and-expenses-from-new-table-rows"
+  keywords: "accounting, bills"
 ---
 
 # Create invoices and expenses from new table rows

@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Procure to pay"
   source: "https://zapier.com/automations/finance/procure-to-pay/purchase-order-management/create-po-records-from-new-purchase-order-pd-fs"
+  keywords: "accounting, procurement, ocr"
 ---
 
 # Create PO records from new purchase orders

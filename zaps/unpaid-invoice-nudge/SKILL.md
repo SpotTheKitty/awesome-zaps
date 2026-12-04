@@ -8,6 +8,7 @@ metadata:
   apps: "QuickBooks Online, Webhooks by Zapier, AI by Zapier, Gmail, SMS by Zapier"
   category: "Finance"
   job: "Accounts receivable"
+  keywords: "accounting, bookkeeping, collections, overdue, late payment"
 ---
 
 # Unpaid invoice nudge

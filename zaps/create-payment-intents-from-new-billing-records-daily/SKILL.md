@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Payment operations"
   source: "https://zapier.com/automations/finance/payment-operations/payment-processing-management/create-payment-intents-from-new-billing-records-daily"
+  keywords: "accounting, invoicing, charge"
 ---
 
 # Create payment intents from new billing records

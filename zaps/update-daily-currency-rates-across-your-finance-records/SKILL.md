@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Treasury management"
   source: "https://zapier.com/automations/finance/treasury-management/foreign-exchange-management/update-daily-currency-rates-across-your-finance-records"
+  keywords: "accounting, forex, fx"
 ---
 
 # Update daily currency rates across your finance records

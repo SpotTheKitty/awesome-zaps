@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Procure to pay"
   source: "https://zapier.com/automations/finance/procure-to-pay/purchase-order-management/create-approved-purchase-orders-from-supplier-approval-emails"
+  keywords: "accounting, procurement, vendor"
 ---
 
 # Create approved purchase orders from supplier approval emails

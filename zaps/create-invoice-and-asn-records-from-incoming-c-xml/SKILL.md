@@ -9,6 +9,7 @@ metadata:
   category: "Finance"
   job: "Accounts payable"
   source: "https://zapier.com/automations/finance/accounts-payable/invoice-processing-management/create-invoice-and-asn-records-from-incoming-c-xml"
+  keywords: "accounting, edi, bills, procurement"
 ---
 
 # Create invoice and ASN records from incoming cXML

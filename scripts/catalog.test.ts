@@ -64,6 +64,36 @@ describe.each(zaps)("zap %s", (zap) => {
     expect(fields["metadata.apps"]).toBeTruthy();
   });
 
+  // zapier.sh's search weighs metadata.keywords above the summary, so a keyword earns its place only by naming what
+  // the zap is for in words its listing doesn't already use.
+  it("has at most 5 metadata.keywords, none repeating a word from its title, summary, apps, category or job", () => {
+    const skill = read(zap, "SKILL.md");
+    const fields = frontmatter(skill);
+    const words = (text: string) =>
+      text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+    const listed = new Set(
+      words(
+        [
+          /^# (.+)$/m.exec(skill)?.[1] ?? "",
+          fields["metadata.summary"],
+          fields["metadata.apps"],
+          fields["metadata.category"],
+          fields["metadata.job"],
+        ].join(" "),
+      ),
+    );
+    const keywords = (fields["metadata.keywords"] ?? "")
+      .split(",")
+      .map((keyword) => keyword.trim())
+      .filter(Boolean);
+    expect(keywords.length).toBeLessThanOrEqual(5);
+    expect(
+      keywords.filter((keyword) =>
+        words(keyword).some((word) => listed.has(word)),
+      ),
+    ).toEqual([]);
+  });
+
   it("names every connection alias in workflow.ts in SKILL.md", () => {
     const skill = read(zap, "SKILL.md");
     const aliases = [
