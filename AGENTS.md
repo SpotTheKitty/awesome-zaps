@@ -13,7 +13,8 @@ This repo holds Zaps written as code. This file holds the rules for working here
 | `skills/`            | Skills for working on zaps, such as `create-zap-template`                                         |
 | `eslint.config.js`   | ESLint rules                                                                                      |
 | `.fallowrc.jsonc`    | Fallow entry points and settings                                                                  |
-| `.github/workflows/` | CI                                                                                                |
+| `.github/workflows/` | CI, and the job that installs every skill from GitHub on each merge so skills.sh lists it         |
+| `skills.sh.json`     | Points the skills CLI at `zaps/`, so it finds each zap's `SKILL.md`                               |
 
 ## Commands
 

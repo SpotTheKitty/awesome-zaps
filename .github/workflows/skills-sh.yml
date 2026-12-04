@@ -1,0 +1,25 @@
+name: skills.sh
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: install every skill from GitHub
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+      - run: for dir in zaps/*/ skills/*/; do basename "$dir"; done > "$RUNNER_TEMP/skills.txt"
+      # skills.sh only lists installs from GitHub, and 20 skills per call keeps the CLI's event URL near 4 KB.
+      - run: xargs -n 20 npx --yes skills@1.9.1 add zapier/awesome-zaps --agent claude-code --yes --skill < skills.txt
+        working-directory: ${{ runner.temp }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
