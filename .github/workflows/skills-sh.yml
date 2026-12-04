@@ -19,7 +19,6 @@ jobs:
           node-version-file: .tool-versions
       - run: for dir in zaps/*/ skills/*/; do basename "$dir"; done > "$RUNNER_TEMP/skills.txt"
       # skills.sh only lists installs from GitHub, and 20 skills per call keeps the CLI's event URL near 4 KB.
-      # The CLI tags installs with ci=1 when any CI variable is set, and skills.sh does not count those, so clear them here.
       - run: env -u CI -u GITHUB_ACTIONS -u GITLAB_CI -u CIRCLECI -u TRAVIS -u BUILDKITE -u JENKINS_URL -u TEAMCITY_VERSION xargs -n 20 npx --yes skills@1.9.1 add zapier/awesome-zaps --agent claude-code --yes --skill < skills.txt
         working-directory: ${{ runner.temp }}
         env:
