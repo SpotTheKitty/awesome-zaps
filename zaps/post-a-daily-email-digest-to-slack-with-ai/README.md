@@ -4,6 +4,8 @@ Once a day, AI by Zapier reads your Gmail inbox and posts a digest in Slack. The
 
 **Apps:** Gmail, Slack, AI by Zapier, Schedule by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then the daily digest lands in Slack with the emails that need you first](../../.github/demos/post-a-daily-email-digest-to-slack-with-ai.gif)
+
 ## Install
 
 This folder is a Zap template. Paste this into your AI agent:
